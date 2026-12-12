@@ -33,7 +33,8 @@ function createAnthropicClient(): LlmClient {
       const res = await client.messages.create({
         model,
         max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
-        temperature: opts.temperature ?? 0.7,
+        // Newer Claude models reject `temperature`; only send it when set.
+        ...(opts.temperature !== undefined ? { temperature: opts.temperature } : {}),
         system,
         messages: [{ role: "user", content: user }],
       });

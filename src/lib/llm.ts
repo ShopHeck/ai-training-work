@@ -25,7 +25,7 @@ const DEFAULT_MAX_TOKENS = 8192;
 
 function createAnthropicClient(): LlmClient {
   const client = new Anthropic({ apiKey: envRequired("ANTHROPIC_API_KEY") });
-  const model = env("ANTHROPIC_MODEL") ?? "claude-sonnet-4-5-20250929";
+  const model = env("ANTHROPIC_MODEL") ?? "claude-sonnet-5-5";
   return {
     provider: "anthropic",
     model,
